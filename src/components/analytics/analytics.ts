@@ -1,5 +1,5 @@
 export const YM_COUNTER_ID = 114006993;
-export const YM_SCRIPT_URL = "https://mc.yandex.ru/metrika/tag.js";
+export const YM_SCRIPT_URL = "https://mc.webvisor.org/metrika/tag_ww.js?id=114006993";
 
 /** Идентификаторы целей: такие же нужно завести в настройках счётчика. */
 export type Goal =
