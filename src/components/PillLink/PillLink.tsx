@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Goal } from "@/components/analytics/analytics";
 import styles from "./PillLink.module.css";
 
 type PillLinkProps = {
@@ -12,6 +13,10 @@ type PillLinkProps = {
   withArrow?: boolean;
   /** Открывать в новой вкладке (внешние ссылки, PDF). */
   external?: boolean;
+  /** Скачивать файл под этим именем (только вместе с external). */
+  download?: string;
+  /** Цель Яндекс Метрики, которая отправляется при клике. */
+  goal?: Goal;
   className?: string;
 };
 
@@ -23,6 +28,8 @@ export function PillLink({
   size = "L",
   withArrow = false,
   external = false,
+  download,
+  goal,
   className,
 }: PillLinkProps) {
   const classes = [
@@ -52,14 +59,21 @@ export function PillLink({
 
   if (external) {
     return (
-      <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
+      <a
+        href={href}
+        className={classes}
+        target="_blank"
+        rel="noopener noreferrer"
+        download={download}
+        data-goal={goal}
+      >
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={classes} data-goal={goal}>
       {content}
     </Link>
   );

@@ -1,0 +1,116 @@
+.banner {
+  position: fixed;
+  right: 0;
+  bottom: 24px;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+  padding: 20px 28px 20px 40px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  box-shadow: 0 12px 16px rgba(0, 0, 0, 0.6);
+  font-size: 16px;
+  line-height: 24px;
+  /* Своя группа в переходе между страницами: иначе страница перекрывает баннер */
+  view-transition-name: cookie-consent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    animation: appear 480ms ease-out 600ms both;
+  }
+
+  /* Открыт по клику в футере: задержка выглядела бы как зависание */
+  .reopened {
+    animation-delay: 0ms;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.98;
+  }
+}
+
+.text {
+  min-width: 0;
+}
+
+.link {
+  display: block;
+  color: var(--tp-secondary);
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--tp-primary);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.reject {
+  composes: pill sizeM secondary from "../PillLink/PillLink.module.css";
+}
+
+.accept {
+  composes: pill sizeM primary from "../PillLink/PillLink.module.css";
+}
+
+.reject,
+.accept {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Через .banner: иначе победил бы padding из PillLink, порядок CSS не гарантирован */
+.banner .reject {
+  padding-inline: 20px;
+}
+
+.banner .accept {
+  padding-inline: 24px;
+}
+
+.reject:hover:not(:active) {
+  background: var(--button-secondary-bg-hover);
+}
+
+.accept:hover:not(:active) {
+  background: var(--button-primary-bg-hover);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    width: auto;
+    max-width: none;
+    padding: 20px;
+    border-radius: var(--radius-xl);
+  }
+
+  .banner .reject,
+  .banner .accept {
+    flex: 1;
+    padding-inline: 16px;
+  }
+}

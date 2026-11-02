@@ -1,6 +1,6 @@
 import { PillLink } from "@/components/PillLink/PillLink";
 import { StarList } from "@/components/StarList/StarList";
-import { RESUME_URL } from "@/lib/contacts";
+import { RESUME_FILENAME, RESUME_URL } from "@/lib/contacts";
 import styles from "./Experience.module.css";
 
 const JOBS = [
@@ -37,7 +37,13 @@ export function Experience() {
             Мой путь в&nbsp;дизайне, ключевые проекты и&nbsp;зоны ответственности.
           </p>
         </div>
-        <PillLink href={RESUME_URL} variant="secondary" external>
+        <PillLink
+          href={RESUME_URL}
+          variant="secondary"
+          external
+          download={RESUME_FILENAME}
+          goal="resume_click"
+        >
           Смотреть резюме
         </PillLink>
       </div>

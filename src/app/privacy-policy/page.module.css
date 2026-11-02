@@ -1,0 +1,49 @@
+.header {
+  composes: header from "../cases/world-class/page.module.css";
+}
+
+.backLink {
+  composes: backLink from "../cases/world-class/page.module.css";
+}
+
+.backLabel {
+  composes: backLabel from "../cases/world-class/page.module.css";
+}
+
+.main {
+  composes: main from "../cases/world-class/page.module.css";
+}
+
+.content {
+  composes: content from "../cases/world-class/page.module.css";
+}
+
+.intro {
+  composes: narrow block from "../cases/world-class/page.module.css";
+}
+
+.title {
+  composes: sectionTitle from "../cases/world-class/page.module.css";
+}
+
+.section {
+  composes: narrow block from "../cases/world-class/page.module.css";
+}
+
+.heading {
+  composes: h1 from "../cases/world-class/page.module.css";
+}
+
+.body {
+  composes: body from "../cases/world-class/page.module.css";
+}
+
+.body ul {
+  margin-block: 16px;
+}
+
+.body a {
+  color: var(--tp-primary);
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}

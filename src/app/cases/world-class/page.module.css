@@ -21,12 +21,23 @@
 }
 
 .main {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
   max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 8px var(--gutter) 88px;
+}
+
+/* Метка цели case_scroll_75: последние 25% содержимого кейса */
+.scrollGoal {
+  position: absolute;
+  top: 75%;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
 }
 
 .content {

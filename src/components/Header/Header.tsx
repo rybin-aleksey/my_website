@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { PillLink } from "@/components/PillLink/PillLink";
-import { RESUME_URL, TELEGRAM_URL } from "@/lib/contacts";
+import { RESUME_FILENAME, RESUME_URL, TELEGRAM_URL } from "@/lib/contacts";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
@@ -25,6 +25,8 @@ export function Header({ start, hideStartOnMobile = false, className }: HeaderPr
           variant="secondary"
           size="Responsive"
           external
+          download={RESUME_FILENAME}
+          goal="resume_click"
           className={styles.action}
         >
           Резюме
@@ -34,6 +36,7 @@ export function Header({ start, hideStartOnMobile = false, className }: HeaderPr
           size="Responsive"
           withArrow
           external
+          goal="telegram_click"
           className={styles.action}
         >
           Telegram

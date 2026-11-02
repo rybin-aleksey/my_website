@@ -43,6 +43,7 @@ export default function WorldClassCasePage() {
       />
 
       <main className={styles.main}>
+        <div className={styles.scrollGoal} data-scroll-goal="case_scroll_75" aria-hidden="true" />
         <Cover />
 
         <div className={styles.content}>

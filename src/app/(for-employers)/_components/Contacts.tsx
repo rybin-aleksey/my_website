@@ -1,5 +1,11 @@
 import { PillLink } from "@/components/PillLink/PillLink";
-import { EMAIL, RESUME_URL, TELEGRAM_HANDLE, TELEGRAM_URL } from "@/lib/contacts";
+import {
+  EMAIL,
+  RESUME_FILENAME,
+  RESUME_URL,
+  TELEGRAM_HANDLE,
+  TELEGRAM_URL,
+} from "@/lib/contacts";
 import { Avatar } from "./Avatar";
 import styles from "./Contacts.module.css";
 
@@ -21,7 +27,12 @@ export function Contacts() {
             <div className={styles.channel}>
               <dt>Telegram:</dt>
               <dd>
-                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={TELEGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-goal="telegram_click"
+                >
                   {TELEGRAM_HANDLE}
                 </a>
               </dd>
@@ -29,16 +40,31 @@ export function Contacts() {
             <div className={styles.channel}>
               <dt>Email:</dt>
               <dd>
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                <a href={`mailto:${EMAIL}`} data-goal="email_click">
+                  {EMAIL}
+                </a>
               </dd>
             </div>
           </dl>
         </div>
         <div className={styles.actions}>
-          <PillLink href={TELEGRAM_URL} withArrow external className={styles.action}>
+          <PillLink
+            href={TELEGRAM_URL}
+            withArrow
+            external
+            goal="telegram_click"
+            className={styles.action}
+          >
             Написать в&nbsp;Telegram
           </PillLink>
-          <PillLink href={RESUME_URL} variant="secondary" external className={styles.action}>
+          <PillLink
+            href={RESUME_URL}
+            variant="secondary"
+            external
+            download={RESUME_FILENAME}
+            goal="resume_click"
+            className={styles.action}
+          >
             Смотреть резюме
           </PillLink>
         </div>
