@@ -32,8 +32,15 @@ const TOC_ITEMS = [
 
 // Строки со ссылками под обложкой. Без адреса строка или кнопка не показываются.
 const RESOURCES: CaseResource[] = [
-  // Адреса прототипа пока нет — строка скрыта
-  { title: "Ссылка на Figma-прототип", links: [{ label: "Смотреть", href: null }] },
+  {
+    title: "Ссылка на Figma-прототип",
+    links: [
+      {
+        label: "Смотреть",
+        href: "https://www.figma.com/proto/NXZc8qyHamVPiilIhuS3gM/World-Class-%E2%80%93-Redesign?node-id=40000670-1012&viewport=158%2C26%2C0.47&t=gwVnaSPVd2ggFV4M-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=40000670%3A1012&show-proto-sidebar=1&page-id=40000670%3A536",
+      },
+    ],
+  },
   {
     title: "Ссылка на Storybook",
     links: [
