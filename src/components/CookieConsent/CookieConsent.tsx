@@ -2,20 +2,17 @@
 
 import Link from "next/link";
 import { PAGE_FADE } from "@/components/PageTransition/PageTransition";
-import { setConsent, useConsent, useConsentSettingsOpen } from "./consent";
+import { setConsent, useConsent } from "./consent";
 import styles from "./CookieConsent.module.css";
 
 export function CookieConsent() {
   const consent = useConsent();
-  const settingsOpen = useConsentSettingsOpen();
 
-  if (consent === undefined || (consent !== null && !settingsOpen)) return null;
+  // undefined — решение ещё не прочитано, null — его нет: тогда и показываем баннер
+  if (consent !== null) return null;
 
   return (
-    <section
-      className={[styles.banner, consent !== null && styles.reopened].filter(Boolean).join(" ")}
-      aria-label="Согласие на cookies"
-    >
+    <section className={styles.banner} aria-label="Уведомление о cookies">
       <div className={styles.text}>
         <p>Мы используем cookies, чтобы улучшать работу сайта.</p>
         <Link href="/privacy-policy/" transitionTypes={[PAGE_FADE]} className={styles.link}>
@@ -23,11 +20,8 @@ export function CookieConsent() {
         </Link>
       </div>
       <div className={styles.actions}>
-        <button type="button" className={styles.reject} onClick={() => setConsent("rejected")}>
-          Отклонить
-        </button>
         <button type="button" className={styles.accept} onClick={() => setConsent("accepted")}>
-          Принять
+          Хорошо
         </button>
       </div>
     </section>

@@ -1,0 +1,20 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Favicon">
+<g id="Master">
+<g id="Favicon_2" clip-path="url(#clip0_565_3745)">
+<rect id="Background" x="2" y="2" width="252" height="252" rx="54" fill="#0B0C0F" stroke-width="4" stroke="#26272D"/>
+<circle id="Glow" cx="128" cy="128" r="75" fill="url(#paint0_radial_565_3745)"/>
+<path d="M128 30C137 98 158 119 226 128C158 137 137 158 128 226C119 158 98 137 30 128C98 119 119 98 128 30Z" fill="#868991"/>
+</g>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_565_3745" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 128) scale(75)">
+<stop stop-color="#7A5CFF" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#7A5CFF" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_565_3745">
+<rect width="256" height="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>

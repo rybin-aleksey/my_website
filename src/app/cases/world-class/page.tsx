@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer/Footer";
 import { Header } from "@/components/Header/Header";
 import { PAGE_FADE, PageTransition } from "@/components/PageTransition/PageTransition";
 import { StarList } from "@/components/StarList/StarList";
-import { Cover } from "./_components/Cover";
-import { HypothesisCard } from "./_components/HypothesisCard";
-import { ImprovementHypothesis } from "./_components/ImprovementHypothesis";
-import { ScreensCarousel } from "./_components/ScreensCarousel";
-import { Toc } from "./_components/Toc";
-import styles from "./page.module.css";
+import { CaseCover } from "../_shared/CaseCover";
+import { type CaseResource, CaseResources } from "../_shared/CaseResources";
+import { HypothesisCard } from "../_shared/HypothesisCard";
+import { ImprovementHypothesis } from "../_shared/ImprovementHypothesis";
+import { LoopVideo } from "../_shared/LoopVideo";
+import { ScreensCarousel } from "../_shared/ScreensCarousel";
+import { Toc } from "../_shared/Toc";
+import styles from "../_shared/case.module.css";
+import own from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Кейс World Class",
@@ -23,7 +27,58 @@ const TOC_ITEMS = [
   { id: "hypotheses", label: "Гипотезы по\u00A0улучшению" },
   { id: "solution", label: "Проработка решения" },
   { id: "ux-tests", label: "UX-тесты" },
+  { id: "final", label: "Финальные макеты" },
 ];
+
+// Строки со ссылками под обложкой. Без адреса строка или кнопка не показываются.
+const RESOURCES: CaseResource[] = [
+  // Адреса прототипа пока нет — строка скрыта
+  { title: "Ссылка на Figma-прототип", links: [{ label: "Смотреть", href: null }] },
+  {
+    title: "Ссылка на Storybook",
+    links: [
+      { label: "Ссылка на Github", href: "https://github.com/rybin-aleksey/worldclass_ds_handoff" },
+      { label: "Смотреть", href: "https://rybin-aleksey.github.io/worldclass_ds_handoff/" },
+    ],
+  },
+];
+
+const CAROUSEL = [
+  { src: "/images/cases/world-class/carousel-1.webp", alt: "Экран «Описание карты»" },
+  { src: "/images/cases/world-class/carousel-2.webp", alt: "Экран с картой клубов" },
+  { src: "/images/cases/world-class/carousel-3.webp", alt: "Экран клуба Red Side" },
+  { src: "/images/cases/world-class/carousel-4.webp", alt: "Экран «Оформить карту клуба»" },
+  { src: "/images/cases/world-class/carousel-5.webp", alt: "Экран выбора времени и даты" },
+  { src: "/images/cases/world-class/carousel-6.webp", alt: "Экран «Календарь» с записью на тренировку" },
+  { src: "/images/cases/world-class/carousel-7.webp", alt: "Экран «История операций»" },
+  { src: "/images/cases/world-class/carousel-8.webp", alt: "Экран авансового счёта и набора услуг" },
+];
+
+// Витрина интерфейсов: два ряда карточек, ширины — как в макете (1180px)
+const SHOWCASE_ROWS = [
+  [
+    {
+      src: "/images/cases/world-class/showcase-trainers.webp",
+      alt: "Карточки тренеров и тренировки",
+      width: 507.36,
+    },
+    { src: "/images/cases/world-class/showcase-logo.webp", alt: "", width: 652.64 },
+  ],
+  [
+    {
+      src: "/images/cases/world-class/showcase-payment.webp",
+      alt: "Экран успешной оплаты картой, выбор клуба и времени",
+      width: 653.7,
+    },
+    {
+      src: "/images/cases/world-class/showcase-training.webp",
+      alt: "Экран тренировки и контакты клуба",
+      width: 506.3,
+    },
+  ],
+];
+
+const SHOWCASE_HEIGHTS = [274, 506];
 
 export default function WorldClassCasePage() {
   return (
@@ -44,7 +99,28 @@ export default function WorldClassCasePage() {
 
       <main className={styles.main}>
         <div className={styles.scrollGoal} data-scroll-goal="case_scroll_75" aria-hidden="true" />
-        <Cover />
+        <div className={styles.top}>
+          <CaseCover
+            title="World Class"
+            description="Редизайн мобильного приложения премиальной сети фитнес-клубов"
+            tags={["Фитнес", "B2C", "Mobile"]}
+            logo={{
+              src: "/images/cases/world-class/logo-cover.svg",
+              width: 90,
+              height: 90,
+              background: "var(--brand-world-class)",
+            }}
+            screens={{
+              src: "/images/cases/world-class/cover-screens.webp",
+              alt: "Главный экран и экран «Мой счёт» нового приложения World Class",
+              width: 557.56,
+              height: 451.4,
+              left: 546,
+              top: 78.56,
+            }}
+          />
+          <CaseResources resources={RESOURCES} />
+        </div>
 
         <div className={styles.content}>
           <aside className={styles.tocSlot}>
@@ -416,7 +492,7 @@ export default function WorldClassCasePage() {
           <hr className={styles.divider} />
 
           {/* Финальные макеты */}
-          <section className={styles.wideSection} aria-labelledby="final-title">
+          <section id="final" className={styles.wideSection} aria-labelledby="final-title">
             <h2 id="final-title" className={`${styles.narrow} ${styles.sectionTitle}`}>
               Финальные макеты
             </h2>
@@ -448,10 +524,65 @@ export default function WorldClassCasePage() {
                 </figcaption>
               </figure>
             </div>
+            <div className={`${styles.finalScreens} ${styles.finalScreensNext}`}>
+              <figure className={styles.finalCard}>
+                <div className={styles.videoFrame}>
+                  <LoopVideo
+                    webm="/videos/cases/world-class/final-flow.webm"
+                    mp4="/videos/cases/world-class/final-flow.mp4"
+                    poster="/videos/cases/world-class/final-flow-poster.webp"
+                    width={528}
+                    height={1072}
+                    label="Видео: главный экран с ближайшей тренировкой и проходом в клуб"
+                    className={styles.video}
+                  />
+                </div>
+                <figcaption className={styles.body}>
+                  Собрал на&nbsp;главном экране всё, что нужно перед визитом: ближайшую тренировку
+                  и&nbsp;проход в&nbsp;клуб.
+                </figcaption>
+              </figure>
+              <figure className={styles.finalCard}>
+                <div className={styles.videoFrame}>
+                  <LoopVideo
+                    webm="/videos/cases/world-class/final-clubs.webm"
+                    mp4="/videos/cases/world-class/final-clubs.mp4"
+                    poster="/videos/cases/world-class/final-clubs-poster.webp"
+                    width={528}
+                    height={1072}
+                    label="Видео: карта и список клубов"
+                    className={styles.video}
+                  />
+                </div>
+                <figcaption className={styles.body}>
+                  Совместил карту и&nbsp;список клубов, чтобы выбор клуба занимал пару касаний.
+                </figcaption>
+              </figure>
+            </div>
           </section>
+
+          {/* Витрина интерфейсов */}
+          <div className={own.showcase}>
+            {SHOWCASE_ROWS.map((row, rowIndex) => (
+              <div key={rowIndex} className={own.showcaseRow}>
+                {row.map((card) => (
+                  <Image
+                    key={card.src}
+                    src={card.src}
+                    alt={card.alt}
+                    width={card.width}
+                    height={SHOWCASE_HEIGHTS[rowIndex]}
+                    sizes={`(min-width: 1260px) ${Math.round(card.width)}px, 100vw`}
+                    className={own.showcaseCard}
+                    style={{ "--grow": card.width } as CSSProperties}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
-        <ScreensCarousel />
+        <ScreensCarousel screens={CAROUSEL} />
       </main>
 
       <Footer />

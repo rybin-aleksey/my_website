@@ -1,0 +1,165 @@
+/* Отступы Healsy: заголовок → текст 16px, абзацы и списки внутри текста — 24px */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--tp-secondary);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.04px;
+}
+
+.body12 {
+  gap: 12px;
+}
+
+.body16 {
+  gap: 16px;
+}
+
+.point {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* StarList в тексте: пункты через 8px, основным цветом */
+.list {
+  gap: 8px;
+  color: var(--tp-primary);
+}
+
+.section48 {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.hypotheses {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.illustration {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  border-radius: var(--radius-xl);
+}
+
+.carousel {
+  width: 100%;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  color: var(--tp-secondary);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.04px;
+}
+
+.statValue {
+  color: var(--icon-accent);
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.5px;
+}
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.finalRows {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+/* Телефон 259×526 в карточке 580×623 */
+.videoFrame {
+  --video-width: 44.66%;
+}
+
+/* Широкая карточка 1180×623 с тем же телефоном по центру */
+.videoFrameWide {
+  --video-width: 21.95%;
+
+  aspect-ratio: 1180 / 623;
+}
+
+@media (max-width: 767px) {
+  .body {
+    font-size: 16px;
+  }
+
+  .section48,
+  .points {
+    gap: 40px;
+  }
+
+  .hypotheses,
+  .finalRows {
+    gap: 32px;
+  }
+
+  .stat {
+    padding: 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .statValue {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .illustration {
+    border-radius: var(--radius-md);
+  }
+
+  /* На узком экране широкая карточка такая же, как остальные */
+  .videoFrameWide {
+    --video-width: 44.66%;
+
+    aspect-ratio: 580 / 623;
+  }
+}
+
+.resources {
+  width: 100%;
+}

@@ -1,0 +1,53 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+}
+
+.title {
+  color: var(--tp-secondary);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.04px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+/* Мобильный макет: заголовок по центру, кнопки на всю ширину */
+@media (max-width: 767px) {
+  .resource {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 20px 20px 24px;
+  }
+
+  .title {
+    text-align: center;
+  }
+
+  .links {
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .link {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -23,15 +23,25 @@
   position: relative;
   width: 82px;
   height: 82px;
-  overflow: hidden;
-  border-radius: 20.5px;
-  background: var(--brand-world-class);
 }
 
 .logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Плитка World Class: картинка 90px внутри 82px со сдвигом −3px */
+.logoTile {
+  overflow: hidden;
+  border-radius: 25%;
+}
+
+.logoTile img {
   position: absolute;
-  top: -3px;
-  left: -3px;
+  top: -3.66%;
+  left: -3.66%;
+  width: 109.76%;
   max-width: none;
 }
 
@@ -62,61 +72,21 @@
   line-height: 24px;
 }
 
-.video {
-  position: relative;
-  display: flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 16px;
-  font-size: 18px;
-  line-height: 24px;
-}
-
-.play {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border: 1px solid var(--border-default);
-  border-radius: 50%;
-  background: rgba(181, 193, 228, 0.08);
-  backdrop-filter: blur(3px);
-  transition: background-color 0.15s ease;
-}
-
-a.video:hover .play {
-  background: rgba(181, 193, 228, 0.16);
-}
-
-.visual {
+/* Планшет: иллюстрация под текстом, обрезана нижним краем обложки */
+.screens {
   position: relative;
   align-self: center;
-  width: min(366px, 70%);
-  margin-top: 12px;
-  translate: -15% 0;
-}
-
-.app {
-  width: 100%;
-  height: auto;
-}
-
-/* Позиция карточки клуба относительно телефона — как в макете */
-.clubCard {
-  position: absolute;
-  top: 27.28%;
-  left: 57%;
-  width: 114.9%;
+  width: min(var(--width), 100%);
   max-width: none;
   height: auto;
+  margin-top: 12px;
   pointer-events: none;
 }
 
 @media (min-width: 1260px) {
   .cover {
     display: block;
-    height: 664px;
+    height: 530px;
     padding: 0;
   }
 
@@ -128,47 +98,59 @@ a.video:hover .play {
 
   .info {
     position: absolute;
-    bottom: 232px;
+    top: 267px;
     left: 72px;
     width: 358px;
   }
 
-  .video {
+  .screens {
     position: absolute;
-    top: 516px;
-    left: 77px;
-  }
-
-  .visual {
-    position: absolute;
-    top: 76px;
-    left: 555px;
-    width: 366px;
+    top: var(--top);
+    left: var(--left);
+    width: var(--width);
     margin: 0;
-    translate: none;
   }
 }
 
+/* Мобильный макет: карточка 28px, лого 64, заголовок 24px, маленькие теги, без иллюстрации */
 @media (max-width: 767px) {
   .cover {
-    gap: 24px;
-    padding: 96px 24px 0;
+    gap: 36px;
+    padding: 28px;
     border-radius: var(--radius-md);
   }
 
+  .grid,
+  .screens {
+    display: none;
+  }
+
+  .logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .info {
+    gap: 20px;
+  }
+
+  .titleGroup {
+    gap: 4px;
+  }
+
   .title {
-    font-size: 28px;
+    font-size: 24px;
     line-height: 32px;
-    letter-spacing: -0.15px;
+    letter-spacing: -0.12px;
   }
 
-  .description,
-  .video {
+  .tags {
+    gap: 4px;
+  }
+
+  .tags > li {
+    padding: 2px 12px;
+    border-radius: var(--radius-sm);
     font-size: 16px;
-  }
-
-  .play {
-    width: 56px;
-    height: 56px;
   }
 }

@@ -11,7 +11,6 @@ const STORAGE_KEY = "cookie-consent";
 const listeners = new Set<() => void>();
 // undefined — хранилище ещё не читали, null — решения нет
 let consent: Consent | null | undefined;
-let settingsOpen = false;
 
 function readStored(): Consent | null {
   try {
@@ -39,7 +38,6 @@ function emit() {
 function apply(next: Consent | null) {
   const revoked = getConsent() === "accepted" && next !== "accepted";
   consent = next;
-  settingsOpen = false;
 
   if (next === "rejected") clearAnalyticsData();
   // Запущенный tag.js со страницы не выгрузить: Вебвизор и счётчик
@@ -74,20 +72,7 @@ export function setConsent(status: Consent) {
   apply(status);
 }
 
-export function openConsentSettings() {
-  settingsOpen = true;
-  emit();
-}
-
 /** undefined на сервере и при гидратации: решение ещё неизвестно. */
 export function useConsent() {
   return useSyncExternalStore(subscribe, getConsent, () => undefined);
-}
-
-export function useConsentSettingsOpen() {
-  return useSyncExternalStore(
-    subscribe,
-    () => settingsOpen,
-    () => false,
-  );
 }

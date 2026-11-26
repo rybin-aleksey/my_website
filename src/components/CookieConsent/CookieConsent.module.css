@@ -25,11 +25,6 @@
   .banner {
     animation: appear 480ms ease-out 600ms both;
   }
-
-  /* Открыт по клику в футере: задержка выглядела бы как зависание */
-  .reopened {
-    animation-delay: 0ms;
-  }
 }
 
 @keyframes appear {
@@ -62,32 +57,16 @@
   gap: 8px;
 }
 
-.reject {
-  composes: pill sizeM secondary from "../PillLink/PillLink.module.css";
-}
-
 .accept {
   composes: pill sizeM primary from "../PillLink/PillLink.module.css";
-}
-
-.reject,
-.accept {
   border: 0;
   font-family: inherit;
   cursor: pointer;
 }
 
 /* Через .banner: иначе победил бы padding из PillLink, порядок CSS не гарантирован */
-.banner .reject {
-  padding-inline: 20px;
-}
-
 .banner .accept {
   padding-inline: 24px;
-}
-
-.reject:hover:not(:active) {
-  background: var(--button-secondary-bg-hover);
 }
 
 .accept:hover:not(:active) {
@@ -108,7 +87,6 @@
     border-radius: var(--radius-xl);
   }
 
-  .banner .reject,
   .banner .accept {
     flex: 1;
     padding-inline: 16px;
