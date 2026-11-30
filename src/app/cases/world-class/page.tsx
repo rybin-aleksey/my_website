@@ -44,7 +44,7 @@ const RESOURCES: CaseResource[] = [
   {
     title: "Ссылка на Storybook",
     links: [
-      { label: "Ссылка на Github", href: "https://github.com/rybin-aleksey/worldclass_ds_handoff" },
+      { label: "GitHub", href: "https://github.com/rybin-aleksey/worldclass_ds_handoff" },
       { label: "Смотреть", href: "https://rybin-aleksey.github.io/worldclass_ds_handoff/" },
     ],
   },

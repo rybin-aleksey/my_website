@@ -160,6 +160,23 @@
   }
 }
 
+/* Ссылки вынесены из .content: те же отступы, что были внутри него
+   (64px сверху, 56px до «О проекте» = 8px gap у main + 48px) */
 .resources {
   width: 100%;
+  padding-top: 64px;
+}
+
+.content.content {
+  padding-top: 48px;
+}
+
+@media (max-width: 767px) {
+  .resources {
+    padding-top: 40px;
+  }
+
+  .content.content {
+    padding-top: 32px;
+  }
 }

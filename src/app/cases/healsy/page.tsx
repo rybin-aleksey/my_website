@@ -33,12 +33,12 @@ const TOC_ITEMS = [
   { id: "final", label: "Финальные макеты" },
 ];
 
-// Строка или кнопка без адреса не показывается (презентация — пока без ссылки)
+// Строки со ссылками под обложкой. Без адреса строка или кнопка не показываются.
 const RESOURCES: CaseResource[] = [
   {
     title: "Ссылка на Storybook",
     links: [
-      { label: "Ссылка на Github", href: "https://github.com/rybin-aleksey/healsy_ds_handoff" },
+      { label: "GitHub", href: "https://github.com/rybin-aleksey/healsy_ds_handoff" },
       { label: "Смотреть", href: "https://rybin-aleksey.github.io/healsy_ds_handoff/" },
     ],
   },
@@ -46,7 +46,15 @@ const RESOURCES: CaseResource[] = [
     title: "Ссылка на прототип",
     links: [{ label: "Смотреть", href: "https://healsy-prototype.vercel.app/" }],
   },
-  { title: "Презентация", links: [{ label: "Смотреть", href: null }] },
+  {
+    title: "Презентация",
+    links: [
+      {
+        label: "Смотреть",
+        href: "https://www.figma.com/design/6sKLERpyny3kZzIBYMr1Zd/Healsy-%E2%80%93-Startup-MVP?node-id=2336-7157&t=EUpDyudbZhT7hpOF-4",
+      },
+    ],
+  },
 ];
 
 const FACTOIDS = [
@@ -152,12 +160,15 @@ export default function HealsyCasePage() {
           <Factoids items={FACTOIDS} label="Результаты в цифрах" />
         </div>
 
-        <div className={styles.content}>
+        {/* Ссылки — вне .content, чтобы оглавление начиналось на уровне «О проекте» */}
+        <div className={own.resources}>
+          <CaseResources resources={RESOURCES} />
+        </div>
+
+        <div className={`${styles.content} ${own.content}`}>
           <aside className={styles.tocSlot}>
             <Toc items={TOC_ITEMS} />
           </aside>
-
-          <CaseResources resources={RESOURCES} className={own.resources} />
 
           {/* О проекте */}
           <section id="about" className={`${styles.narrow} ${styles.intro}`}>
