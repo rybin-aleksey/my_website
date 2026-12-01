@@ -1,11 +1,18 @@
 import { useSyncExternalStore } from "react";
-import { clearAnalyticsData } from "@/components/analytics/analytics";
+import { clearAnalyticsData as clearMetrikaData } from "@/components/analytics/analytics";
+import { clearBitrix24Data } from "@/components/analytics/crmTracking";
+
+function clearAnalyticsData() {
+  clearMetrikaData();
+  clearBitrix24Data();
+}
 
 export type Consent = "accepted" | "rejected";
 
 // Поднять при существенном изменении политики: решения со старой версией
 // не учитываются, Метрика не запускается, а баннер показывается снова.
-const CONSENT_VERSION = 1;
+// 2 — в политику добавлен Битрикс24 (редакция от 1 декабря 2026 года).
+const CONSENT_VERSION = 2;
 const STORAGE_KEY = "cookie-consent";
 
 const listeners = new Set<() => void>();

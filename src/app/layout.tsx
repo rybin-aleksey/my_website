@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Bitrix24 } from "@/components/analytics/Bitrix24";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
 import "./globals.css";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <CookieConsent />
         <YandexMetrika />
+        <Bitrix24 />
       </body>
     </html>
   );
