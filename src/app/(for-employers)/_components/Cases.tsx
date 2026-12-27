@@ -17,6 +17,14 @@ type CaseCardData = {
 
 const CASES: CaseCardData[] = [
   {
+    href: "/cases/budgera",
+    name: "Budgera",
+    description: "Редизайн веб-сервиса для учёта расходов и планирования бюджета",
+    tags: ["Fintech", "B2C", "Web app"],
+    logo: { src: "/images/cases/budgera/logo.png", width: 64, height: 64 },
+    screens: { src: "/images/cases/budgera/card@2x.webp", width: 531, height: 344, right: 0 },
+  },
+  {
     href: "/cases/healsy",
     name: "Healsy",
     description: "Приложение, которое помогает хранить анализы, следить за биомаркерами.",

@@ -1,0 +1,62 @@
+/* Full-width illustrations need space beside the sticky navigation. */
+@media (max-width: 1879px) {
+  .content > aside {
+    display: none;
+  }
+}
+
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 5.424%;
+  border-radius: var(--radius-xl);
+  background: var(--bg-secondary);
+}
+
+.results {
+  width: 100%;
+  max-width: 1000px;
+  overflow-x: auto;
+  border-radius: 20px;
+}
+
+.results table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 18px;
+  line-height: 24px;
+  text-align: left;
+}
+
+.results th,
+.results td {
+  padding: 22px 32px;
+  font-weight: 400;
+  white-space: nowrap;
+  background: var(--bg-secondary);
+}
+
+.results th {
+  text-align: left;
+}
+
+.results tbody tr > * {
+  border-top: 2px solid var(--bg-primary);
+}
+
+.results tbody th {
+  color: var(--tp-secondary);
+}
+
+@media (max-width: 767px) {
+  .results th,
+  .results td {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .screen {
+    border-radius: var(--radius-md);
+  }
+}
