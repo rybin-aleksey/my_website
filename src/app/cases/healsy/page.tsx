@@ -12,6 +12,7 @@ import { Factoids } from "../_shared/Factoids";
 import { ImprovementHypothesis } from "../_shared/ImprovementHypothesis";
 import { LoopVideo } from "../_shared/LoopVideo";
 import { ScreensCarousel } from "../_shared/ScreensCarousel";
+import { Flow } from "../_shared/Flow";
 import { Toc } from "../_shared/Toc";
 import styles from "../_shared/case.module.css";
 import own from "./page.module.css";
@@ -480,12 +481,10 @@ export default function HealsyCasePage() {
               role="region"
               aria-label="User flow: загрузка анализа"
             >
-              <Image
-                src="/images/cases/healsy/user-flow.webp"
+              <Flow
+                src="/images/cases/healsy/user-flow@3x.png"
                 alt="User flow загрузки анализа: от&nbsp;выбора документа до&nbsp;подтверждения результата"
-                width={1180}
-                height={395}
-                sizes="(min-width: 1260px) 1180px, 100vw"
+                height={1185}
                 className={styles.userFlow}
               />
             </div>

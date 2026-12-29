@@ -14,48 +14,26 @@
   background: var(--bg-secondary);
 }
 
-.results {
-  width: 100%;
-  max-width: 1000px;
-  overflow-x: auto;
-  border-radius: 20px;
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--bg-secondary);
+  color: var(--tp-secondary);
+  font-size: 16px;
+  line-height: 22px;
 }
 
-.results table {
-  width: 100%;
-  border-spacing: 0;
+.card h4 {
   font-size: 18px;
   line-height: 24px;
-  text-align: left;
-}
-
-.results th,
-.results td {
-  padding: 22px 32px;
   font-weight: 400;
-  white-space: nowrap;
-  background: var(--bg-secondary);
-}
-
-.results th {
-  text-align: left;
-}
-
-.results tbody tr > * {
-  border-top: 2px solid var(--bg-primary);
-}
-
-.results tbody th {
-  color: var(--tp-secondary);
+  color: var(--icon-accent);
 }
 
 @media (max-width: 767px) {
-  .results th,
-  .results td {
-    padding: 12px 16px;
-    font-size: 16px;
-  }
-
   .screen {
     border-radius: var(--radius-md);
   }

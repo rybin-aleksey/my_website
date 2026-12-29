@@ -12,6 +12,7 @@ import { HypothesisCard } from "../_shared/HypothesisCard";
 import { ImprovementHypothesis } from "../_shared/ImprovementHypothesis";
 import { LoopVideo } from "../_shared/LoopVideo";
 import { ScreensCarousel } from "../_shared/ScreensCarousel";
+import { Flow } from "../_shared/Flow";
 import { Toc } from "../_shared/Toc";
 import styles from "../_shared/case.module.css";
 import own from "./page.module.css";
@@ -361,12 +362,10 @@ export default function WorldClassCasePage() {
               role="region"
               aria-label="User flow: happy-path сценарий"
             >
-              <Image
-                src="/images/cases/world-class/user-flow.webp"
+              <Flow
+                src="/images/cases/world-class/user-flow@3x.png"
                 alt="User flow happy-path сценария: от&nbsp;главного экрана до&nbsp;записи на&nbsp;тренировку и&nbsp;покупки карты"
-                width={1180}
-                height={560}
-                sizes="(min-width: 1260px) 1180px, 100vw"
+                height={1680}
                 className={styles.userFlow}
               />
             </div>

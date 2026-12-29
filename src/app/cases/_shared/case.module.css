@@ -228,10 +228,20 @@
   overflow-x: auto;
 }
 
-.userFlow {
+.flow {
+  display: block;
   width: 100%;
-  min-width: 880px;
+  cursor: zoom-in;
+}
+
+.flow img {
+  display: block;
+  width: 100%;
   height: auto;
+}
+
+.userFlow {
+  min-width: 880px;
 }
 
 .scenario {
